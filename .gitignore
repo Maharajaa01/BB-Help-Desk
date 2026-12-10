@@ -5,3 +5,7 @@
 tags
 node_modules
 __pycache__
+# frontend build output (produced by `bench build --app bbhelp_desk`)
+bbhelp_desk/public/bbhelp/
+bbhelp_desk/www/bbhelp.html
+bbhelp_desk/www/bbhelp_sw.js

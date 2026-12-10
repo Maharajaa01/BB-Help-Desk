@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sla_section",
+  "urgent_ack_minutes",
+  "urgent_resolution_hours",
+  "col_sla",
+  "normal_resolution_hours",
+  "weekly_review_day",
+  "notify_section",
+  "send_email_notifications",
+  "push_section",
+  "enable_push",
+  "onesignal_app_id",
+  "col_push",
+  "onesignal_api_key",
+  "scope_section",
+  "managers_see_all",
+  "manager_scopes",
+  "suggestion_section",
+  "allow_self_vote"
+ ],
+ "fields": [
+  {
+   "fieldname": "sla_section",
+   "fieldtype": "Section Break",
+   "label": "Response Targets"
+  },
+  {
+   "default": "15",
+   "fieldname": "urgent_ack_minutes",
+   "fieldtype": "Int",
+   "label": "Escalate Urgent to MD if not acknowledged within (minutes)",
+   "reqd": 1
+  },
+  {
+   "default": "4",
+   "fieldname": "urgent_resolution_hours",
+   "fieldtype": "Int",
+   "label": "Urgent Resolution Target (hours)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_sla",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "24",
+   "fieldname": "normal_resolution_hours",
+   "fieldtype": "Int",
+   "label": "Normal Resolution Target (hours)",
+   "reqd": 1
+  },
+  {
+   "default": "Monday",
+   "fieldname": "weekly_review_day",
+   "fieldtype": "Select",
+   "label": "Weekly Review Day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "fieldname": "notify_section",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "default": "0",
+   "description": "In-app notifications are always sent. Enable to also send email (requires outgoing email to be configured).",
+   "fieldname": "send_email_notifications",
+   "fieldtype": "Check",
+   "label": "Also send email"
+  },
+  {
+   "fieldname": "push_section",
+   "fieldtype": "Section Break",
+   "label": "Mobile Push (OneSignal)",
+   "collapsible": 0,
+   "description": "Sends a phone notification for every in-app helpdesk notification. Staff turn it on in the app (Me → Phone notifications). In OneSignal, configure a Web platform with \"Custom Code\" for this site's URL."
+  },
+  {
+   "fieldname": "enable_push",
+   "fieldtype": "Check",
+   "label": "Send push notifications",
+   "default": "0"
+  },
+  {
+   "fieldname": "onesignal_app_id",
+   "fieldtype": "Data",
+   "label": "OneSignal App ID",
+   "mandatory_depends_on": "eval:doc.enable_push",
+   "depends_on": "eval:doc.enable_push"
+  },
+  {
+   "fieldname": "col_push",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "onesignal_api_key",
+   "fieldtype": "Password",
+   "label": "OneSignal REST API Key",
+   "length": 255,
+   "mandatory_depends_on": "eval:doc.enable_push",
+   "depends_on": "eval:doc.enable_push",
+   "description": "OneSignal → Settings → Keys & IDs → App API key."
+  },
+  {
+   "description": "Managers see issues assigned to them. Add rows here to also let a manager see all Management Team issues of a department.",
+   "fieldname": "scope_section",
+   "fieldtype": "Section Break",
+   "label": "Manager Scope"
+  },
+  {
+   "fieldname": "managers_see_all",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Managers see every team issue",
+   "description": "On: users with Helpdesk Manager see every issue shared with the management team. Off: only issues assigned to or accepted by them, plus the departments listed below. MD Only issues are never shown to managers."
+  },
+  {
+   "fieldname": "manager_scopes",
+   "fieldtype": "Table",
+   "label": "Manager Department Scope",
+   "options": "Helpdesk Manager Scope"
+  },
+  {
+   "fieldname": "suggestion_section",
+   "fieldtype": "Section Break",
+   "label": "Suggestions"
+  },
+  {
+   "fieldname": "allow_self_vote",
+   "fieldtype": "Check",
+   "label": "Allow voting on your own suggestion",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-09 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BB Help Desk",
+ "name": "Helpdesk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk MD",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

@@ -1,0 +1,54 @@
+@import "@fontsource-variable/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html {
+		-webkit-tap-highlight-color: transparent;
+		-webkit-text-size-adjust: 100%;
+		font-feature-settings: "cv11", "ss01";
+		/* our own pull-to-refresh replaces the browser's */
+		overscroll-behavior-y: contain;
+	}
+	body {
+		@apply bg-ink-50 font-sans text-[14px] text-ink-800 antialiased;
+		overscroll-behavior-y: contain;
+	}
+	/* app-like: no text selection or callouts on controls */
+	button,
+	a,
+	nav {
+		-webkit-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
+	}
+	:focus-visible {
+		@apply outline-none ring-2 ring-brand-500/60 ring-offset-1;
+	}
+}
+
+@layer components {
+	.card {
+		@apply rounded-2xl border border-ink-200/80 bg-white shadow-card;
+	}
+	.label {
+		@apply mb-1.5 block text-[13px] font-medium text-ink-700;
+	}
+	.hint {
+		@apply mt-1.5 text-xs text-ink-500;
+	}
+	.input {
+		/* 16px on phones: iOS zooms the page when focusing smaller text */
+		@apply block w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-[16px] text-ink-900 sm:text-[14px]
+			placeholder:text-ink-400 transition focus:border-brand-500 focus:shadow-ring focus:outline-none
+			disabled:cursor-not-allowed disabled:bg-ink-50;
+	}
+	.page-title {
+		@apply text-xl font-semibold tracking-tight text-ink-900 sm:text-2xl;
+	}
+	.section-title {
+		@apply text-[13px] font-semibold uppercase tracking-wide text-ink-500;
+	}
+}

@@ -1,0 +1,158 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "issue",
+  "solution",
+  "verdict",
+  "feedback",
+  "rating",
+  "score",
+  "problem_solved",
+  "cycle",
+  "manager",
+  "department",
+  "attachments",
+  "submitted_by",
+  "submitted_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "issue",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Issue",
+   "options": "Helpdesk Issue",
+   "reqd": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "solution",
+   "fieldtype": "Link",
+   "label": "Solution",
+   "options": "Helpdesk Comment",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "verdict",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Verdict",
+   "options": "Solution OK\nSolution Not OK",
+   "reqd": 1
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Small Text",
+   "label": "Feedback"
+  },
+  {
+   "fieldname": "rating",
+   "fieldtype": "Rating",
+   "label": "Rating"
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Int",
+   "label": "Satisfaction (1-5)",
+   "in_list_view": 1,
+   "description": "1 Very Dissatisfied, 2 Dissatisfied, 3 Neutral, 4 Satisfied, 5 Very Satisfied. Empty = no rating given."
+  },
+  {
+   "fieldname": "problem_solved",
+   "fieldtype": "Select",
+   "label": "Problem Completely Solved",
+   "options": "\nYes\nNo\nPartially"
+  },
+  {
+   "fieldname": "cycle",
+   "fieldtype": "Int",
+   "label": "Resolution Cycle",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manager",
+   "fieldtype": "Link",
+   "label": "Handled By",
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Attachments",
+   "options": "Helpdesk Attachment"
+  },
+  {
+   "fieldname": "submitted_by",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Submitted By",
+   "options": "User",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-08 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BB Help Desk",
+ "name": "Helpdesk Feedback",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk Staff"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk Manager"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk Senior Manager"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk MD"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

@@ -1,0 +1,503 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "HD-.YY.-.#####",
+ "creation": "2026-11-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "details_section",
+  "subject",
+  "issue_type",
+  "priority",
+  "col_details",
+  "status",
+  "visibility",
+  "department",
+  "helpdesk_class",
+  "project",
+  "app_name",
+  "request_type",
+  "description_section",
+  "description",
+  "attachments",
+  "reporter_section",
+  "raised_by",
+  "employee",
+  "col_reporter",
+  "employee_name",
+  "designation",
+  "assignment_section",
+  "assigned_to",
+  "assigned_to_name",
+  "assigned_by",
+  "assigned_at",
+  "col_assignment",
+  "accepted_by",
+  "accepted_at",
+  "sla_section",
+  "ack_due_by",
+  "due_by",
+  "acknowledged_at",
+  "first_response_time",
+  "resolved_at",
+  "resolution_time",
+  "col_sla",
+  "is_overdue",
+  "overdue_since",
+  "escalation_level",
+  "escalated_at",
+  "escalation_reason",
+  "solution_section",
+  "current_solution",
+  "solution_by",
+  "solution_submitted_at",
+  "col_solution",
+  "reopen_count",
+  "review_section",
+  "review_status",
+  "review_week",
+  "col_review",
+  "reviewed_by",
+  "reviewed_at",
+  "review_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Issue"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Subject",
+   "length": 140,
+   "reqd": 1
+  },
+  {
+   "default": "Complaint",
+   "fieldname": "issue_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Issue Type",
+   "options": "Complaint\nStruggle\nSuggestion\nFeedback",
+   "reqd": 1
+  },
+  {
+   "default": "Normal",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "Urgent\nNormal\nIdea / Feedback",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "col_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Received",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Received\nIn Progress\nSolution Submitted\nResolved\nReopened",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Management Team",
+   "description": "MD Only issues are visible only to the MD and the person who reported them.",
+   "fieldname": "visibility",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Visibility",
+   "options": "Management Team\nMD Only\nSoftware Developer",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Department",
+   "options": "Department",
+   "search_index": 1,
+   "ignore_user_permissions": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "helpdesk_class",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Class",
+   "options": "Helpdesk Class",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Attachments",
+   "options": "Helpdesk Attachment"
+  },
+  {
+   "fieldname": "reporter_section",
+   "fieldtype": "Section Break",
+   "label": "Reported By"
+  },
+  {
+   "fieldname": "raised_by",
+   "fieldtype": "Link",
+   "label": "Raised By",
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "col_reporter",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Reporter Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assignment_section",
+   "fieldtype": "Section Break",
+   "label": "Assignment"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Assigned To",
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "assigned_to_name",
+   "fieldtype": "Data",
+   "label": "Assigned To Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assigned_by",
+   "fieldtype": "Link",
+   "label": "Assigned By",
+   "options": "User",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "assigned_at",
+   "fieldtype": "Datetime",
+   "label": "Assigned At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_assignment",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accepted_by",
+   "fieldtype": "Link",
+   "label": "Accepted By",
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "accepted_at",
+   "fieldtype": "Datetime",
+   "label": "Accepted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sla_section",
+   "fieldtype": "Section Break",
+   "label": "Response Tracking"
+  },
+  {
+   "fieldname": "ack_due_by",
+   "fieldtype": "Datetime",
+   "label": "Acknowledge By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_by",
+   "fieldtype": "Datetime",
+   "label": "Resolve By",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "acknowledged_at",
+   "fieldtype": "Datetime",
+   "label": "First Response At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_response_time",
+   "fieldtype": "Duration",
+   "label": "First Response Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_at",
+   "fieldtype": "Datetime",
+   "label": "Resolved At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolution_time",
+   "fieldtype": "Duration",
+   "label": "Resolution Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_sla",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_overdue",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Is Overdue",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "overdue_since",
+   "fieldtype": "Datetime",
+   "label": "Overdue Since",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "0 = not escalated, 1 = escalated to MD",
+   "fieldname": "escalation_level",
+   "fieldtype": "Int",
+   "label": "Escalation Level",
+   "read_only": 1
+  },
+  {
+   "fieldname": "escalated_at",
+   "fieldtype": "Datetime",
+   "label": "Escalated At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "escalation_reason",
+   "fieldtype": "Small Text",
+   "label": "Escalation Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "solution_section",
+   "fieldtype": "Section Break",
+   "label": "Solution"
+  },
+  {
+   "fieldname": "current_solution",
+   "fieldtype": "Link",
+   "label": "Current Solution",
+   "options": "Helpdesk Comment",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "solution_by",
+   "fieldtype": "Link",
+   "label": "Solution By",
+   "options": "User",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "solution_submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Solution Submitted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_solution",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "reopen_count",
+   "fieldtype": "Int",
+   "label": "Reopen Count",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.priority=='Idea / Feedback'",
+   "fieldname": "review_section",
+   "fieldtype": "Section Break",
+   "label": "Weekly Review"
+  },
+  {
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Review Status",
+   "options": "\nPending Review\nReviewed\nPlanned\nImplemented\nNot Planned",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_week",
+   "fieldtype": "Date",
+   "label": "Review Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_review",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed By",
+   "options": "User",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "reviewed_at",
+   "fieldtype": "Datetime",
+   "label": "Reviewed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_notes",
+   "fieldtype": "Small Text",
+   "label": "Review Notes",
+   "read_only": 1
+  },
+  {
+   "description": "Optional: the project this belongs to",
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "in_standard_filter": 1,
+   "label": "Project",
+   "options": "Helpdesk Project",
+   "search_index": 1
+  },
+  {
+   "fieldname": "app_name",
+   "fieldtype": "Select",
+   "label": "App",
+   "options": "\nHelp Desk\nStaff Performance Manager\nStudent Performance Manager\nInventory\nAttendance Manager\nStudent Fee Management",
+   "in_standard_filter": 1,
+   "description": "Set for app issues / feature requests (Report App Issue)."
+  },
+  {
+   "fieldname": "request_type",
+   "fieldtype": "Select",
+   "label": "Request Type",
+   "options": "\nIssue\nFeature Request",
+   "in_standard_filter": 1,
+   "depends_on": "app_name"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BB Help Desk",
+ "name": "Helpdesk Issue",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Helpdesk MD",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Helpdesk Senior Manager"
+  },
+  {
+   "create": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "role": "Helpdesk Manager"
+  },
+  {
+   "create": 1,
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk Staff"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "subject",
+ "track_changes": 0
+}

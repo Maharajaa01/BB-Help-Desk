@@ -1,0 +1,367 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"jXrTghOmHw\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Help Desk</b></span>\", \"col\": 12}}, {\"id\": \"LZLzBEipWH\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Help Desk App\", \"col\": 3}}, {\"id\": \"XfKBUwEMJH\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Helpdesk Issue\", \"col\": 3}}, {\"id\": \"jZWlaaSwTg\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Staff Task\", \"col\": 3}}, {\"id\": \"eNoIQyLpaw\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Staff Suggestion\", \"col\": 3}}, {\"id\": \"SVgUoLRGqh\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Staff Announcement\", \"col\": 3}}, {\"id\": \"BMqWCoDFbY\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Helpdesk Project\", \"col\": 3}}, {\"id\": \"PIfkyXGOBw\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"MD Task\", \"col\": 3}}, {\"id\": \"WtwqAFExBl\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Duty Roster\", \"col\": 3}}, {\"id\": \"laOyCvtzBr\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Helpdesk Settings\", \"col\": 3}}, {\"id\": \"LggVhRxxtO\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"CXWlOFBmeZ\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Masters &amp; Records</b></span>\", \"col\": 12}}, {\"id\": \"VRTOoZqwQd\", \"type\": \"card\", \"data\": {\"card_name\": \"Issues\", \"col\": 4}}, {\"id\": \"okwUwqegSA\", \"type\": \"card\", \"data\": {\"card_name\": \"Tasks & Projects\", \"col\": 4}}, {\"id\": \"GdXZiQumye\", \"type\": \"card\", \"data\": {\"card_name\": \"Ideas & Announcements\", \"col\": 4}}, {\"id\": \"lzjbmpVZYx\", \"type\": \"card\", \"data\": {\"card_name\": \"Street Duty\", \"col\": 4}}, {\"id\": \"OilUUzjhFN\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-12-08 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "support",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Help Desk",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Issues",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Issue",
+   "link_to": "Helpdesk Issue",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Comment",
+   "link_to": "Helpdesk Comment",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Feedback",
+   "link_to": "Helpdesk Feedback",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Assignment",
+   "link_to": "Helpdesk Assignment",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Status History",
+   "link_to": "Helpdesk Status History",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Tasks & Projects",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 4,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Staff Task",
+   "link_to": "Staff Task",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "MD Task",
+   "link_to": "MD Task",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Project",
+   "link_to": "Helpdesk Project",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Shift Handover",
+   "link_to": "Shift Handover",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Ideas & Announcements",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 6,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Staff Suggestion",
+   "link_to": "Staff Suggestion",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Suggestion Comment",
+   "link_to": "Suggestion Comment",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Suggestion Vote",
+   "link_to": "Suggestion Vote",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Suggestion Status History",
+   "link_to": "Suggestion Status History",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Staff Announcement",
+   "link_to": "Staff Announcement",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Announcement Acknowledgement",
+   "link_to": "Announcement Acknowledgement",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Street Duty",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Duty Roster",
+   "link_to": "Duty Roster",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Duty Settings",
+   "link_to": "Duty Settings",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Setup",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 3,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Settings",
+   "link_to": "Helpdesk Settings",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Class",
+   "link_to": "Helpdesk Class",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "Helpdesk Notification",
+   "link_to": "Helpdesk Notification",
+   "link_type": "DocType",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "dependencies": ""
+  }
+ ],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BB Help Desk",
+ "name": "Help Desk",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Helpdesk MD"
+  },
+  {
+   "role": "Helpdesk Senior Manager"
+  },
+  {
+   "role": "Helpdesk Manager"
+  }
+ ],
+ "sequence_id": 40.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "label": "Open Help Desk App",
+   "type": "URL",
+   "doc_view": "",
+   "url": "/bbhelp"
+  },
+  {
+   "color": "Grey",
+   "label": "Helpdesk Issue",
+   "type": "DocType",
+   "doc_view": "List",
+   "link_to": "Helpdesk Issue"
+  },
+  {
+   "color": "Grey",
+   "label": "Staff Task",
+   "type": "DocType",
+   "doc_view": "List",
+   "link_to": "Staff Task"
+  },
+  {
+   "color": "Grey",
+   "label": "Staff Suggestion",
+   "type": "DocType",
+   "doc_view": "List",
+   "link_to": "Staff Suggestion"
+  },
+  {
+   "color": "Grey",
+   "label": "Staff Announcement",
+   "type": "DocType",
+   "doc_view": "List",
+   "link_to": "Staff Announcement"
+  },
+  {
+   "color": "Grey",
+   "label": "Helpdesk Project",
+   "type": "DocType",
+   "doc_view": "List",
+   "link_to": "Helpdesk Project"
+  },
+  {
+   "color": "Grey",
+   "label": "MD Task",
+   "type": "DocType",
+   "doc_view": "List",
+   "link_to": "MD Task"
+  },
+  {
+   "color": "Grey",
+   "label": "Duty Roster",
+   "type": "DocType",
+   "doc_view": "List",
+   "link_to": "Duty Roster"
+  },
+  {
+   "color": "Grey",
+   "label": "Helpdesk Settings",
+   "type": "DocType",
+   "doc_view": "",
+   "link_to": "Helpdesk Settings"
+  }
+ ],
+ "title": "Help Desk"
+}

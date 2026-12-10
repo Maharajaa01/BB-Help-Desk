@@ -1,0 +1,152 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "place_name",
+  "street_name",
+  "street_start",
+  "street_end",
+  "col_1",
+  "generate_before_minutes",
+  "reach_before_minutes",
+  "rotation_step",
+  "sec_slots",
+  "slots",
+  "sec_posts",
+  "posts",
+  "sec_landmarks",
+  "landmarks",
+  "sec_members",
+  "members"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Create the duty list automatically before each leaving time",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "BB Academy Tuition",
+   "fieldname": "place_name",
+   "fieldtype": "Data",
+   "label": "Place"
+  },
+  {
+   "default": "Vivekananda Street",
+   "fieldname": "street_name",
+   "fieldtype": "Data",
+   "label": "Street"
+  },
+  {
+   "description": "Where the street starts (left end of the street view)",
+   "fieldname": "street_start",
+   "fieldtype": "Data",
+   "label": "Street Starts At"
+  },
+  {
+   "description": "Where the street ends (right end of the street view)",
+   "fieldname": "street_end",
+   "fieldtype": "Data",
+   "label": "Street Ends At"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "60",
+   "description": "The duty list is made this long before the leaving time, from that day's attendance",
+   "fieldname": "generate_before_minutes",
+   "fieldtype": "Int",
+   "label": "Allocate Minutes Before Leaving Time"
+  },
+  {
+   "default": "20",
+   "fieldname": "reach_before_minutes",
+   "fieldtype": "Int",
+   "label": "Staff Can Confirm Minutes Before"
+  },
+  {
+   "fieldname": "rotation_step",
+   "fieldtype": "Int",
+   "label": "Rotation Step",
+   "read_only": 1,
+   "description": "Moves on by one after every timing; the standing team's positions shift by one place."
+  },
+  {
+   "fieldname": "sec_slots",
+   "fieldtype": "Section Break",
+   "label": "Leaving Timings"
+  },
+  {
+   "fieldname": "slots",
+   "fieldtype": "Table",
+   "label": "Timings",
+   "options": "Duty Slot"
+  },
+  {
+   "fieldname": "sec_posts",
+   "fieldtype": "Section Break",
+   "label": "Standing Points (in street order)"
+  },
+  {
+   "fieldname": "posts",
+   "fieldtype": "Table",
+   "label": "Posts",
+   "options": "Duty Post"
+  },
+  {
+   "fieldname": "sec_landmarks",
+   "fieldtype": "Section Break",
+   "label": "Landmarks On The Map"
+  },
+  {
+   "fieldname": "landmarks",
+   "fieldtype": "Table",
+   "label": "Landmarks",
+   "options": "Duty Landmark"
+  },
+  {
+   "fieldname": "sec_members",
+   "fieldtype": "Section Break",
+   "label": "Standing Team"
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "label": "Team Members",
+   "options": "Duty Member"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-09 12:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "BB Help Desk",
+ "name": "Duty Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

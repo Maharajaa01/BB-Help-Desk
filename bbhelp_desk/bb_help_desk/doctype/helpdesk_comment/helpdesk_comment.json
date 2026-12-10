@@ -1,0 +1,112 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "issue",
+  "comment_type",
+  "is_internal",
+  "content",
+  "attachments",
+  "commented_by",
+  "commented_by_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "issue",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Issue",
+   "options": "Helpdesk Issue",
+   "reqd": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "default": "Comment",
+   "fieldname": "comment_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Comment Type",
+   "options": "Comment\nProgress Update\nManagement Remark\nSolution",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_internal",
+   "fieldtype": "Check",
+   "label": "Internal (management only)"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text",
+   "label": "Content"
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Attachments",
+   "options": "Helpdesk Attachment"
+  },
+  {
+   "fieldname": "commented_by",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Commented By",
+   "options": "User",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "commented_by_name",
+   "fieldtype": "Data",
+   "label": "Commented By Name",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-08 12:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "BB Help Desk",
+ "name": "Helpdesk Comment",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk Staff"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk Manager"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk Senior Manager"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "Helpdesk MD"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

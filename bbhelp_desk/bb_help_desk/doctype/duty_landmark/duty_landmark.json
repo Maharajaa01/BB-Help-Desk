@@ -1,0 +1,62 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-09 12:20:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "label",
+  "kind",
+  "side",
+  "position_pct"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "default": "Shop",
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kind",
+   "options": "Shop\nGrocery\nJuice\nTailor\nFood\nDog House\nTuition\nHostel\nHouse\nOther",
+   "description": "Picks the picture drawn on the street map"
+  },
+  {
+   "default": "Right",
+   "description": "Which side of the street, as on the map (looking from the start of the street)",
+   "fieldname": "side",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Side",
+   "options": "Left\nRight"
+  },
+  {
+   "description": "Where along the street: 0 = start of the street, 100 = end",
+   "fieldname": "position_pct",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Position Along Street (%)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-09 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BB Help Desk",
+ "name": "Duty Landmark",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

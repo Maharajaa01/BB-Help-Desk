@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "duty_date",
+  "leave_time",
+  "slot_label",
+  "duty_minutes",
+  "col_1",
+  "generated_at",
+  "generated_by",
+  "rotation_before",
+  "sec_1",
+  "assignments"
+ ],
+ "fields": [
+  {
+   "fieldname": "duty_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "leave_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Students Leave At",
+   "reqd": 1
+  },
+  {
+   "fieldname": "slot_label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Timing"
+  },
+  {
+   "fieldname": "duty_minutes",
+   "fieldtype": "Int",
+   "label": "Duty Minutes"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "generated_at",
+   "fieldtype": "Datetime",
+   "label": "Allocated At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "generated_by",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Allocated By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rotation_before",
+   "fieldtype": "Int",
+   "label": "Rotation Step Before",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "assignments",
+   "fieldtype": "Table",
+   "label": "Assignments",
+   "options": "Duty Assignment"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "BB Help Desk",
+ "name": "Duty Roster",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "duty_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "slot_label",
+ "track_changes": 0
+}

@@ -247,3 +247,67 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# ---------------------------------------------------------------------------------------------
+# BB Help Desk
+# ---------------------------------------------------------------------------------------------
+
+after_install = "bbhelp_desk.setup.install.after_install"
+after_migrate = "bbhelp_desk.setup.install.after_migrate"
+
+# Record-level access. Every rule lives in bbhelp_desk/permissions.py; see its docstring.
+_P = "bbhelp_desk.permissions"
+
+permission_query_conditions = {
+	"Helpdesk Issue": f"{_P}.get_issue_conditions",
+	"Helpdesk Comment": f"{_P}.get_comment_conditions",
+	"Helpdesk Status History": f"{_P}.get_status_history_conditions",
+	"Helpdesk Assignment": f"{_P}.get_assignment_conditions",
+	"Helpdesk Feedback": f"{_P}.get_feedback_conditions",
+	"Helpdesk Notification": f"{_P}.get_notification_conditions",
+	"MD Task": f"{_P}.get_md_task_conditions",
+	"Shift Handover": f"{_P}.get_shift_handover_conditions",
+	# child tables: Frappe checks only the parent's role permission for direct child queries
+	"Helpdesk Attachment": f"{_P}.get_attachment_conditions",
+	"Shift Handover Issue": f"{_P}.get_handover_issue_conditions",
+	# Frappe lists files attached to any role-readable DocType; restrict helpdesk attachments
+	"File": f"{_P}.get_file_conditions",
+}
+
+has_permission = {
+	"Helpdesk Issue": f"{_P}.has_issue_permission",
+	"Helpdesk Comment": f"{_P}.has_comment_permission",
+	"Helpdesk Status History": f"{_P}.has_issue_log_permission",
+	"Helpdesk Assignment": f"{_P}.has_issue_log_permission",
+	"Helpdesk Feedback": f"{_P}.has_issue_log_permission",
+	"Helpdesk Notification": f"{_P}.has_notification_permission",
+	"MD Task": f"{_P}.has_md_task_permission",
+	"Shift Handover": f"{_P}.has_shift_handover_permission",
+}
+
+# Link-field search must not bypass record rules (see permissions.search_issues).
+standard_queries = {
+	"Helpdesk Issue": f"{_P}.search_issues",
+}
+
+# /bbhelp Vue app (built by frontend/, page generated into www/bbhelp.html)
+after_request = ["bbhelp_desk.http.after_request"]
+
+website_route_rules = [
+	{"from_route": "/bbhelp/<path:app_path>", "to_route": "bbhelp"},
+]
+
+scheduler_events = {
+	"daily": [
+		"bbhelp_desk.services.files.cleanup_staged_files",
+	],
+	"cron": {
+		# announcements: notify when the publish time arrives, expire past the expiry date
+		"*/5 * * * *": [
+			"bbhelp_desk.services.announcements.run_schedule",
+			# street duty: allocate each leaving time shortly before it
+			"bbhelp_desk.services.duty.run_schedule",
+		],
+	},
+}
