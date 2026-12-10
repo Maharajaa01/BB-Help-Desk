@@ -49,9 +49,25 @@ const points = computed(() => {
 		return { row: r, no: i + 1, side: p?.side === "Left" ? "Left" : "Right", top: clamp(pct), gate: !!p?.is_gate }
 	})
 })
+/** a landmark at either end of the street (0 or 100) stands at the road corner, next to the road */
+const CORNER = 97
 const marks = computed(() =>
-	(props.landmarks ?? []).map((l) => ({ ...l, side: l.side === "Left" ? "Left" : "Right", top: clamp(l.position_pct ?? 0) })),
+	(props.landmarks ?? []).map((l) => {
+		const pct = l.position_pct ?? 0
+		const corner = pct >= CORNER ? "bottom" : pct > 0 && pct <= 100 - CORNER ? "top" : null
+		return { ...l, side: l.side === "Left" ? "Left" : "Right", top: clamp(pct), corner }
+	}),
 )
+/** sides that have a building at the bottom / top corner: people there stand just clear of it */
+const cornerSides = computed(() => ({
+	bottom: new Set(marks.value.filter((m) => m.corner === "bottom").map((m) => m.side)),
+	top: new Set(marks.value.filter((m) => m.corner === "top").map((m) => m.side)),
+}))
+function pointTop(p: { side: string; top: number }) {
+	if (p.top >= 85 && cornerSides.value.bottom.has(p.side)) return "calc(100% - var(--corner) - 3.4rem)"
+	if (p.top <= 15 && cornerSides.value.top.has(p.side)) return "calc(var(--corner) + 3.4rem)"
+	return `${p.top}%`
+}
 const hasTuitionMark = computed(() => marks.value.some((m) => m.kind === "Tuition"))
 
 const bikePair = computed(() => props.rows.filter((r) => r.duty_type === "Bike Rider" || r.duty_type === "Pillion"))
@@ -203,7 +219,7 @@ const firstName = (n: string | null) => (n || "").trim().split(/\s+/)[0] || ""
 				<!-- buildings: at the outer edge of their side, leaving room for the person by the road -->
 				<!-- near either end a building hangs inward, so its name is not hidden under the road there -->
 				<div
-					v-for="(m, i) in marks"
+					v-for="(m, i) in marks.filter((x) => !x.corner)"
 					:key="`m${i}`"
 					class="absolute flex"
 					:class="[
@@ -218,6 +234,21 @@ const firstName = (n: string | null) => (n || "").trim().split(/\s+/)[0] || ""
 							lang="en" class="label max-w-full rounded px-0.5 py-px text-[9px] font-semibold leading-tight shadow-sm sm:text-[10.5px]"
 							:class="m.kind === 'Tuition' ? 'bg-brand-700 text-white' : 'bg-white/90 text-ink-700 ring-1 ring-ink-200'"
 						>{{ m.label }}</span>
+					</div>
+				</div>
+				<!-- shops at the road corners: against the footpath, touching the crossing road -->
+				<div
+					v-for="(m, i) in marks.filter((x) => x.corner)"
+					:key="`c${i}`"
+					class="corner absolute flex"
+					:class="[m.side === 'Left' ? 'corner-l justify-end' : 'corner-r justify-start', m.corner === 'bottom' ? 'bottom-0 items-end' : 'top-0 items-start']"
+				>
+					<div class="building flex flex-col items-center gap-0.5 text-center" :class="m.corner === 'top' && 'flex-col-reverse'">
+						<span
+							lang="en" class="label max-w-full rounded px-0.5 py-px text-[9px] font-semibold leading-tight shadow-sm sm:text-[10.5px]"
+							:class="m.kind === 'Tuition' ? 'bg-brand-700 text-white' : 'bg-white/90 text-ink-700 ring-1 ring-ink-200'"
+						>{{ m.label }}</span>
+						<DutyArt :kind="m.kind" :label="m.label" class="art w-full drop-shadow-sm" />
 					</div>
 				</div>
 				<!-- no landmarks set: at least show where the tuition is -->
@@ -244,7 +275,7 @@ const firstName = (n: string | null) => (n || "").trim().split(/\s+/)[0] || ""
 						p.side === 'Left' ? 'pin-l flex-row-reverse' : 'pin-r',
 						editable && 'rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
 					]"
-					:style="{ top: `${p.top}%` }"
+					:style="{ top: pointTop(p) }"
 					:aria-label="`Point ${p.no}, ${p.row.post_label}: ${p.row.employee_name || 'nobody'}, ${pill(p.row)}`"
 					@click="editable && emit('select', p.row)"
 				>
@@ -308,6 +339,8 @@ const firstName = (n: string | null) => (n || "").trim().split(/\s+/)[0] || ""
 	--card: clamp(3.3rem, 15vw, 4rem);
 	--pin: 1.25rem;
 	--bike: 4.6rem;
+	/* height of a corner shop (picture + name) */
+	--corner: 5.6rem;
 }
 @media (min-width: 640px) {
 	.scene {
@@ -316,6 +349,7 @@ const firstName = (n: string | null) => (n || "").trim().split(/\s+/)[0] || ""
 		--card: 5.2rem;
 		--pin: 1.5rem;
 		--bike: 6rem;
+		--corner: 6.6rem;
 	}
 }
 .road {
@@ -347,6 +381,20 @@ const firstName = (n: string | null) => (n || "").trim().split(/\s+/)[0] || ""
 }
 .pin-r {
 	left: calc(50% + var(--road) / 2 - var(--pin) / 2 + var(--walk) / 2);
+}
+/* corner shops stand right against the footpath, facing the street */
+.corner-l {
+	right: calc(50% + var(--road) / 2 + var(--walk));
+	width: 5.5rem;
+	height: var(--corner);
+}
+.corner-r {
+	left: calc(50% + var(--road) / 2 + var(--walk));
+	width: 5.5rem;
+	height: var(--corner);
+}
+.corner .building {
+	width: 100%;
 }
 .card-person {
 	width: var(--card);
